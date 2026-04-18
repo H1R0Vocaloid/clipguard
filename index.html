@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipGuard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>ClipGuard</h1>
+    <p class="subtitle">上传 WAV 音频，检测峰值、RMS 与疑似爆音</p>
+
+    <div class="card upload-card">
+      <input type="file" id="audioFile" accept=".wav,audio/wav" />
+      <button id="analyzeBtn">Analyze</button>
+    </div>
+
+    <div class="card result-card hidden" id="resultCard">
+      <h2>分析结果</h2>
+
+      <div class="result-grid">
+        <div class="item"><span>文件名</span><strong id="filename"></strong></div>
+        <div class="item"><span>时长</span><strong id="duration"></strong></div>
+        <div class="item"><span>采样率</span><strong id="sampleRate"></strong></div>
+        <div class="item"><span>声道数</span><strong id="channels"></strong></div>
+        <div class="item"><span>峰值 Peak</span><strong id="peak"></strong></div>
+        <div class="item"><span>RMS</span><strong id="rms"></strong></div>
+        <div class="item"><span>爆音检测</span><strong id="clipping"></strong></div>
+        <div class="item"><span>削波样本数</span><strong id="clipCount"></strong></div>
+        <div class="item"><span>结论</span><strong id="verdict"></strong></div>
+      </div>
+
+      <div class="note-box">
+        <h3>说明</h3>
+        <p id="note"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
